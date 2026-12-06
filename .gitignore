@@ -1,0 +1,27 @@
+# 既定ですべて除外し、公開してよいものだけを許可する
+/*
+!/.gitignore
+!/README.md
+!/app/
+!/.claude/
+/.claude/*
+!/.claude/launch.json
+
+# 教材の音声・画像・スクリーンショットはどこに置かれても除外する
+*.mp3
+*.m4a
+*.aac
+*.wav
+*.ogg
+*.flac
+*.png
+*.PNG
+*.jpg
+*.jpeg
+*.JPG
+*.JPEG
+*.heic
+*.HEIC
+.DS_Store
+.env
+.env.*

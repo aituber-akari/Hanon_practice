@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Hanon Drill</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="side">
+    <header class="side-head">
+      <h1>Hanon Drill</h1>
+      <div class="add">
+        <button id="btnDir" type="button">フォルダを追加</button>
+        <button id="btnFiles" type="button">ファイルを追加</button>
+      </div>
+    </header>
+    <div id="list" aria-label="ユニット一覧"></div>
+    <footer id="store"></footer>
+  </aside>
+
+  <main id="main">
+    <div id="empty">
+      <p class="big">音声フォルダをここにドロップ</p>
+      <p>または左の「フォルダを追加」から選んでください。ユニットごとにフォルダが分かれていても、1つのフォルダにまとまっていても読み込めます。</p>
+      <p class="note">音声はこの端末のブラウザ内にだけ保存され、どこにも送信されません。</p>
+    </div>
+
+    <section id="player" hidden>
+      <header class="p-head">
+        <button id="back" type="button" aria-label="一覧に戻る">‹</button>
+        <div class="p-title">
+          <h2 id="tTitle"></h2>
+          <p id="tSub"></p>
+        </div>
+        <div id="stages" role="group" aria-label="練習段階"></div>
+      </header>
+
+      <div id="now">
+        <div class="now-row">
+          <span id="phase">停止中</span>
+          <span id="remain"></span>
+        </div>
+        <div class="track"><div id="bar"></div></div>
+      </div>
+
+      <ol id="segs"></ol>
+
+      <div id="ctrl">
+        <button id="prev" type="button" aria-label="前の文">◀◀</button>
+        <button id="rep" type="button" aria-label="この文を繰り返す" aria-pressed="false">↻ 1文</button>
+        <button id="play" type="button" class="primary" aria-label="再生">▶</button>
+        <button id="next" type="button" aria-label="次の文">▶▶</button>
+        <button id="cmp" type="button" aria-label="お手本と自分の声を聞き比べる">聞き比べ</button>
+      </div>
+
+      <div id="opts">
+        <label class="opt">速度
+          <select id="rate">
+            <option value="0.7">×0.7</option>
+            <option value="0.8">×0.8</option>
+            <option value="0.9">×0.9</option>
+            <option value="1" selected>×1.0</option>
+          </select>
+        </label>
+        <label class="opt grow">ポーズ
+          <input id="pause" type="range" min="1" max="2.5" step="0.1" value="1">
+          <span id="pauseOut">×1.0</span>
+        </label>
+        <label class="opt"><input id="loop" type="checkbox"> ユニットを繰り返す</label>
+        <label class="opt"><input id="auto" type="checkbox"> 次のユニットへ進む</label>
+        <button id="mic" type="button" aria-pressed="false">マイクを使う</button>
+      </div>
+      <p id="msg" role="status"></p>
+    </section>
+  </main>
+</div>
+
+<input type="file" id="inDir" webkitdirectory multiple hidden>
+<input type="file" id="inFiles" multiple accept="audio/*,.mp3,.m4a,.wav" hidden>
+<audio id="au" preload="auto"></audio>
+<audio id="au2"></audio>
+<script src="app.js"></script>
+</body>
+</html>
